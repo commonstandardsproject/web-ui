@@ -220,7 +220,9 @@ export default Ember.Component.extend({
             var position = _.get(_.last(this.get("orderedStandards")), "position", 0) + 1000
             var depth =
               result.depth !== "" && result.depth !== null && result.depth !== undefined ? parseInt(result.depth) : 0
-            this.addStandard(depth, position, result.code, result.text, result.outline, result.id)
+            // A CSV exported from another set carries that set's ids; reusing them makes two sets share standard ids.
+            var id = result.id && this.get("standardsHash")[result.id] ? result.id : undefined
+            this.addStandard(depth, position, result.code, result.text, result.outline, id)
           })
         },
       })
